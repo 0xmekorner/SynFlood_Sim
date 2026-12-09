@@ -1,25 +1,8 @@
-# SYN Flood Simulator
+### **SYN Flood Questions**
 
-## Project overview
+| # | Question | Answer |
+|---|----------|--------|
+| 4 | **What library did you use?** | Scapy - specifically `sendp()` for raw packet injection and `IP/TCP` layers to craft SYN flags without OS interference. |
+| 5 | **How does a SYN flood exhaust connections?** | The victim sends SYN packets but never completes the handshake (no ACK). This fills the half-open connection queue, blocking legitimate traffic - it's a resource exhaustion attack at Layer 4. |
 
-This project models TCP connection handling and the resource-exhaustion concept behind a SYN flood.
-
-The simulator maintains:
-
-- A queue of pending connections.
-- A set of established connections.
-- A fixed backlog size.
-
-It demonstrates normal TCP behavior and then sends simulated SYN requests until the backlog is full.
-
-
-
-
-- `main.py` - complete simulator.
-
-
-```bash
-python main.py
-```
-
-The program automatically runs both the normal-connection example and the simulated flood.
+---
